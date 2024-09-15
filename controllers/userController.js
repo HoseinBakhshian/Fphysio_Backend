@@ -42,7 +42,7 @@ class userController extends controller {
           let role = user.Role;
           let maxage = 1 * 24 * 60 * 60;
           const token = jwt.sign({ id, role }, "jwtkey", { expiresIn: maxage });
-          res.cookie("jwt", token, { httpOnly: true, maxAge: maxage * 1000 });
+          res.cookie("jwt", token, { httpOnly: true,sameSite: 'None',secure:true, maxAge: maxage * 1000 });
           res.json({
             login: true,
             mess: "ورود موفق امیز",
