@@ -102,7 +102,7 @@ class userController extends controller {
 
   async logout(req, res, next) {
     try {
-      res.cookie("jwt", "", { maxAge: 1 });
+      res.cookie("jwt", "", { httpOnly: true,sameSite: 'None',secure:true, maxAge: 1 });
       res.json({
         mess: "از حساب خارج شدید",
         logout: true,
