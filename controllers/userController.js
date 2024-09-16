@@ -19,7 +19,7 @@ class userController extends controller {
         let newUser = new User({
           userName: req.body.userName,
           Password: hashedPassword,
-          Role: req.body.Role,
+          Role: "Admin",
         });
         await newUser.save();
         res.json({
