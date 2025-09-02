@@ -30,6 +30,22 @@ db.once("open", async () => {
   }
 });
 
+
+db.once("open", async () => {
+  if ((await User.countDocuments().exec()) > 0) {
+    return;
+  } else {
+    const hashedPassword = await bcrypt.hash("admin", 10);
+    let newUser = new User({
+      userName: "admin",
+      Password: hashedPassword,
+      Role: "Admin",
+    });
+    await newUser.save();
+  }
+});
+
+
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN,
