@@ -3,10 +3,12 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const schedule = require("node-schedule");
 const Clinic = require("./models/clinic");
+const User = require("./models/user");
 const index = require("./index");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const app = express();
+const bcrypt = require("bcrypt");
 
 require("dotenv").config();
 
