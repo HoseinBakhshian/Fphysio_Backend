@@ -56,7 +56,7 @@ class userController extends controller {
       } else {
         res.json({
           login: false,
-          mess: "اطلاعات وارد شده اشتباه است",
+          mess: "Incorrect Information",
         });
       }
     } catch (err) {
