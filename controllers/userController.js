@@ -12,7 +12,7 @@ class userController extends controller {
       if (user) {
         res.json({
           isValid: false,
-          mess: "کاربری با این مشخصات قبلا ثبت شده است",
+          mess: "User not found",
         });
       } else {
         const hashedPassword = await bcrypt.hash(req.body.Password, 10);
