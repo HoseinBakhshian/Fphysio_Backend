@@ -51,7 +51,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", index);
 
-const Port = process.env.PORT || 8000;
+const Port = process.env.PORT || 10000;
 app.listen(process.env.PORT, () => {
   console.log(`server is running on port ${Port}`);
 });
