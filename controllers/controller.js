@@ -1,8 +1,7 @@
-// let autoBind = require('auto-bind');
 
 class Controller {
     constructor() {
-        this.name = "mohammad"
+        this.name = "HosseinBakh"
     }
 
 }

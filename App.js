@@ -6,15 +6,12 @@ const Clinic = require("./models/clinic");
 const User = require("./models/user");
 const index = require("./index");
 const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
 const app = express();
 const bcrypt = require("bcrypt");
 
 require("dotenv").config();
 
 const { DateObject } = require("react-multi-date-picker");
-const persian = require("react-date-object/calendars/persian");
-const persian_fa = require("react-date-object/locales/persian_fa");
 const Reservation = require("./models/reservation");
 
 mongoose.connect(process.env.DATABASE_URL);
@@ -56,8 +53,6 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-
-// app.use(bodyParser.json());
 app.use(express.urlencoded({ extended: true }));
 
 // schedule.scheduleJob("* * 0 * * *", async () => {
@@ -69,7 +64,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", index);
 
-const Port = process.env.PORT || 10000;
+const Port = process.env.PORT || 8000;
 app.listen(process.env.PORT, () => {
   console.log(`server is running on port ${Port}`);
 });

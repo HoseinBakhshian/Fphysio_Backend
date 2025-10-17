@@ -5,10 +5,8 @@ const Archive = require("../models/archive");
 const Cancelled = require("../models/cancelled");
 const Debtor = require("../models/debtor");
 const { DateObject } = require("react-multi-date-picker");
-const persian = require("react-date-object/calendars/persian");
-const persian_fa = require("react-date-object/locales/persian_fa");
+const MESSAGES = require("../Messages");
 const { extractDates } = require("../utility");
-require("dotenv").config();
 
 class patientsController extends controller {
   async newPatient(req, res, next) {
@@ -18,10 +16,10 @@ class patientsController extends controller {
       if (patient) {
         res.json({
           isValid: false,
-          mess: "بیماری با این کدملی وجود دارد",
+          mess: MESSAGES.PATIENT_NOT_FOUND,
         });
       } else {
-        const date = new DateObject({ calendar: persian, locale: persian_fa });
+        const date = new DateObject();
 
         let newPatient = new Patient({
           nationalID: req.body.nationalID,
@@ -39,7 +37,7 @@ class patientsController extends controller {
         await newPatient.save();
         res.json({
           isValid: true,
-          mess: "بیمار جدید اضافه شد",
+          mess: MESSAGES.PATIENT_ADDED,
         });
       }
     } catch (err) {
@@ -53,28 +51,26 @@ class patientsController extends controller {
 
       if (patient) {
         const myArray = req.body.Time.split(":");
-        const d = new Date();
-        d.setHours(myArray[0]);
-        d.setMinutes(myArray[1]);
-        const date = new DateObject(d);
-        date.convert(persian, persian_fa);
+        const date = new DateObject();
+        date.set({ hour: myArray[0], minute: myArray[1] });
+        let Time = date.format("HH:mm");
 
         let newReservation = new Reservation({
           nationalID: req.body.nationalID,
           fullName: patient.fullName,
           phoneNumber: patient.phoneNumber,
           Date: req.body.Date,
-          Time: date.format("HH:mm"),
+          Time: Time,
         });
         await newReservation.save();
         res.json({
           isValid: true,
-          mess: "نوبت جدید اضافه شد",
+          mess: MESSAGES.RESERVATION_ADDED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: "بیماری با این مشخصات وجود ندارد",
+          mess: MESSAGES.PATIENT_NOT_FOUND,
         });
       }
     } catch (err) {
@@ -84,7 +80,7 @@ class patientsController extends controller {
 
   async getCurrentReservations(req, res, next) {
     try {
-      const date = new DateObject({ calendar: persian, locale: persian_fa });
+      const date = new DateObject();
       let data = await Reservation.find({ Date: date.format() });
       res.json({
         currentReservations: data,
@@ -112,7 +108,7 @@ class patientsController extends controller {
       } else {
         res.json({
           isValid: false,
-          mess: "بیماری با این مشخصات وجود ندارد",
+          mess: MESSAGES.PATIENT_NOT_FOUND,
         });
       }
     } catch (err) {
@@ -530,12 +526,12 @@ class patientsController extends controller {
 
         res.json({
           isValid: true,
-          mess: "نوبت به پایان رسید",
+          mess: MESSAGES.SESSION_COMPLETED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -559,12 +555,12 @@ class patientsController extends controller {
         await Reservation.deleteOne({ _id: req.params.id });
         res.json({
           isValid: true,
-          mess: "نوبت کنسل شد",
+          mess: MESSAGES.SESSION_CANCELLED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -598,12 +594,12 @@ class patientsController extends controller {
 
         res.json({
           isValid: true,
-          mess: "حساب تصویه شد",
+          mess: MESSAGES.BILL_PAID,
         });
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -617,12 +613,12 @@ class patientsController extends controller {
       if (isDeleted) {
         res.json({
           isDeleted: isDeleted,
-          mess: "نوبت حذف شد",
+          mess: MESSAGES.SESSION_DELETED,
         });
       } else {
         res.status(200).json({
           isDeleted: isDeleted,
-          mess: "نوبت حذف نشد",
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -633,12 +629,8 @@ class patientsController extends controller {
   async editReservation(req, res, next) {
     try {
       const myArray = req.body.Time.split(":");
-      const d = new Date();
-      d.setHours(myArray[0]);
-      d.setMinutes(myArray[1]);
-
-      const date = new DateObject(d);
-      date.convert(persian, persian_fa);
+      const date = new DateObject();
+      date.set({ hour: myArray[0], minute: myArray[1] });
 
       let Time = date.format("HH:mm");
 
@@ -646,12 +638,12 @@ class patientsController extends controller {
       if (updated.matchedCount != 0) {
         res.json({
           isValid: true,
-          mess: "نوبت  ویرایش شد",
+          mess: MESSAGES.SESSION_EDITED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -674,12 +666,12 @@ class patientsController extends controller {
       if (updated.matchedCount != 0) {
         res.json({
           isValid: true,
-          mess: "پرونده بیمار ویرایش شد",
+          mess: MESSAGES.FILE_EDITED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -717,7 +709,7 @@ class patientsController extends controller {
         }
         res.json({
           isValid: true,
-          mess: "نوبت ویرایش شد",
+          mess: MESSAGES.SESSION_EDITED,
         });
 
         if (req.body.fromDebtors) {
@@ -728,7 +720,7 @@ class patientsController extends controller {
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -738,14 +730,14 @@ class patientsController extends controller {
 
   async undoCancell(req, res, next) {
     try {
-      const date = new DateObject({ calendar: persian, locale: persian_fa });
+      const date = new DateObject();
 
       let cancelled = await Cancelled.findOne({ _id: req.params.id });
       if (cancelled) {
-        if (cancelled.Date <= date.format()) {
+        if (cancelled.Date < date.format()) {
           res.json({
             isValid: false,
-            mess: "از تاریخ نوبت گذشته است",
+            mess: MESSAGES.EXPIRED,
           });
         } else {
           let newReservation = new Reservation({
@@ -759,13 +751,13 @@ class patientsController extends controller {
           await Cancelled.deleteOne({ _id: req.params.id });
           res.json({
             isValid: true,
-            mess: "نوبت کنسلی به رزرو ها بازگشت",
+            mess: MESSAGES.CANCEL_TO_RESERVED,
           });
         }
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {
@@ -777,7 +769,7 @@ class patientsController extends controller {
     try {
       let patient = await Patient.findOne({ nationalID: req.body.nationalID });
       if (patient) {
-        const date = new DateObject({ calendar: persian, locale: persian_fa });
+        const date = new DateObject();
 
         let data = {
           assessor: req.body.assessor,
@@ -788,12 +780,12 @@ class patientsController extends controller {
 
         res.json({
           isValid: true,
-          mess: "اطلاعات به پرونده بیمار اضافه شد",
+          mess: MESSAGES.FILE_ADDED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: "بیماری بااین کدملی وجود ندارد",
+          mess: MESSAGES.PATIENT_NOT_FOUND,
         });
       }
     } catch (err) {
@@ -808,12 +800,12 @@ class patientsController extends controller {
         await Patient.updateOne({ nationalID: req.params.nationalID }, { $pull: { assessments: { _id: req.params.id } } });
         res.json({
           isValid: true,
-          mess: "اطلاعات از پرونده بیمار حدف شد",
+          mess: MESSAGES.FILE_DELETED,
         });
       } else {
         res.json({
           isValid: false,
-          mess: process.env.NOTFOUND_MESS,
+          mess: MESSAGES.FAILED,
         });
       }
     } catch (err) {

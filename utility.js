@@ -1,10 +1,7 @@
-const jwt = require("jsonwebtoken");
-
 const errorHandler = (err, req, res, next) => {
+  console.log("Error in errorHandler");
   console.log(err);
-
-  console.log("errorHandler");
-  return res.status(400).send("خطا از سمت سرور");
+  return res.status(400).send("Server side Error");
 };
 
 const extractDates = (min, max) => {
@@ -13,8 +10,6 @@ const extractDates = (min, max) => {
     var date = new DateObject({
       date: min,
       format: "YYYY/MM/DD",
-      calendar: persian,
-      locale: persian_fa,
     });
 
     if (min != max) {
@@ -31,8 +26,6 @@ const extractDates = (min, max) => {
     console.log(err);
   }
 };
-
-
 
 module.exports = {
   errorHandler,
