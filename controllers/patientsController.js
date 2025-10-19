@@ -16,7 +16,7 @@ class patientsController extends controller {
       if (patient) {
         res.json({
           isValid: false,
-          mess: MESSAGES.PATIENT_NOT_FOUND,
+          mess: MESSAGES.PATIENT_ALREADY_EXISTED,
         });
       } else {
         const date = new DateObject();

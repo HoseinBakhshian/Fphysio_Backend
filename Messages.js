@@ -1,6 +1,7 @@
 const MESSAGES = {
   NEW_USER: "New user added",
   PATIENT_NOT_FOUND: "Patient not found",
+  PATIENT_ALREADY_EXISTED: "Patient is already existed",
   SUCCESSFUL_LOGIN: "Welcome back!",
   UNSUCCESSFUL_LOGIN: "Login failed!",
   SUCCESSFUL_LOGOUT: "Logged out successfully",
