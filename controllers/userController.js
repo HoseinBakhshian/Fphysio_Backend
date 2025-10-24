@@ -71,7 +71,9 @@ class userController extends controller {
       if (token) {
         jwt.verify(req.cookies.jwt, "jwtkey", async (err, decoded) => {
           if (err) {
+            
             res.json({
+              msg: MESSAGES.UNSUCCESSFUL_LOGIN,
               authenticated: false,
             });
           } else {
