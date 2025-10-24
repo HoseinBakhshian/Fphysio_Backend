@@ -82,6 +82,8 @@ class patientsController extends controller {
     try {
       const date = new DateObject();
       let data = await Reservation.find({ Date: date.format() });
+      console.log(data);
+      
       res.json({
         currentReservations: data,
       });
