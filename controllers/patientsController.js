@@ -192,7 +192,9 @@ class patientsController extends controller {
       //if true, we have only the date filter
       else {
         let dates = extractDates(min, max);
+        
         let reservation = await Archive.find({ Date: { $in: dates } });
+        
         let data = reservation.slice(startIndex, endIndex);
 
         res.json({

@@ -1,3 +1,5 @@
+const { DateObject } = require("react-multi-date-picker");
+
 const errorHandler = (err, req, res, next) => {
   console.log("Error in errorHandler");
   console.log(err);
